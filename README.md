@@ -5,9 +5,18 @@ An interactive family dispatch app about how an eldest daughter becomes the defa
 
 [Play the Figma prototype](https://www.figma.com/proto/gIyuhtdljaFo9AYsSWfoiF/Hati?node-id=5-90&page-id=0%3A1&starting-point-node-id=5%3A90&scaling=scale-down) · [Open the editable design](https://www.figma.com/design/gIyuhtdljaFo9AYsSWfoiF?node-id=35-762)
 
-The three-screen presentation board shows the new cream and yellow interface, custom line portrait and geometric launch screen. The standalone app embeds Jost font subsets under the SIL Open Font License, included in the HTML.
+The three-screen presentation board shows the new cream and yellow interface, custom line portrait and geometric launch screen. Jost font subsets are embedded in the custom CSS. The SIL Open Font License is included in the HTML.
 
-Figma permissions apply. For the standalone browser prototype, download [index.html](index.html) and open it in a browser. No build, account, location access or network connection is required to run it locally.
+[Open Hati on GitHub Pages](https://rfmoreno1.github.io/MMS-111-Mini-Prototype-Multimedia-Project/) · [Desktop layout and focus states](https://www.figma.com/design/gIyuhtdljaFo9AYsSWfoiF/Hati?node-id=48-842)
+
+For local use, download the repository ZIP, extract it and open index.html with its css and js directories alongside it. No build step is needed.
+
+## MMS 142 implementation
+
+- Module 6.1, Bootstrap Framework. The Bootstrap 6.0.0-alpha.1 grid loads before css/styles.css. A local copy of the grid provides a fallback if the CDN is unavailable. The map and request each use 12 columns on mobile and six at the md breakpoint (768 px). The quick story stays in one column.
+- Module 4.1, Accessibility and Inclusive Design. Text labels repeat the map locations. Keyboard users can skip to the decision, see focus and distinguish the active navigation item by its underline. Larger text and reduced motion are supported.
+- As in Whisker & Wonder, custom CSS controls the palette and interaction states. Native buttons, selects and disclosures keep the controls keyboard accessible. The app logic lives in js/app.js and needs no Bootstrap JavaScript plugins.
+- Figma documents the intended responsive layout. The app runs in the browser. The desktop board is a visual specification, while the mobile frames are interactive.
 
 ## Start here
 

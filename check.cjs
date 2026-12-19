@@ -1,7 +1,12 @@
 // Run with node check.cjs at the repository root. This exercises the logic, not browser layout.
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const html=fs.readFileSync(__dirname+'/index.html','utf8');
-const code=html.split('<script>')[1].split('</script>')[0];
+const code=fs.readFileSync(__dirname+'/js/app.js','utf8');
+const css=fs.readFileSync(__dirname+'/css/styles.css','utf8');
+assert(html.indexOf('bootstrap-grid.min.css') < html.indexOf('css/styles.css'));
+assert(html.includes('md:col-6') && html.includes('js/app.js'));
+assert(css.includes('prefers-reduced-motion') && css.includes('focus-visible'));
+assert(fs.readFileSync(__dirname+'/css/bootstrap-grid.min.css','utf8').includes('.md\\:col-6'));
 const el={focus(){},setAttribute(){},removeAttribute(){},querySelector(){return this}};
 const document={body:{classList:{toggle(){}}},querySelector:()=>el,querySelectorAll:s=>s==='nav button'?[]:[el,el,el]};
 const window={scrollTo(){}},matchMedia=()=>({matches:false}),ResizeObserver=class{observe(){}};

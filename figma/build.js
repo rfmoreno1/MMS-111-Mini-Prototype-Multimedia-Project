@@ -400,4 +400,30 @@ let timer=(await frames[12].getInteractionsAsync()).find(i=>i.trigger.type==='AF
 frames.push(...quick)
 }
 for(let p of frames.slice(11,13))for(let n of p.findAll(v=>v.type==='FRAME'&&v.name.startsWith('Skip intro')))for(let i of await n.getInteractionsAsync())if(i.trigger.type==='ON_CLICK')await n.replaceActionAsync({interactionId:i.id,index:0,action:{type:'NAVIGATE_TO',destinationId:frames[36].id,transition:{type:'INSTANT'}}});
+{
+const source=frames[0],p=figma.currentPage;
+const color=h=>[{type:'SOLID',color:{r:parseInt(h.slice(0,2),16)/255,g:parseInt(h.slice(2,4),16)/255,b:parseInt(h.slice(4),16)/255}}];
+for(let style of ['Regular','SemiBold','Bold'])await figma.loadFontAsync({family:'Jost',style});
+function panel(parent,x,y,w,h,c,name,r=12){let a=figma.createFrame();parent.appendChild(a);a.resize(w,h);a.x=x;a.y=y;a.name=name;a.fills=color(c);a.cornerRadius=r;return a}
+function type(parent,x,y,t,z=18,s='SemiBold'){let n=figma.createText();parent.appendChild(n);n.fontName={family:'Jost',style:s};n.fontSize=z;n.characters=t;n.fills=color('13110F');n.x=x;n.y=y;return n}
+let board=panel(p,0,Math.max(...p.children.map(n=>n.y+n.height))+170,1136,924,'FFBD05','Responsive dispatch • Bootstrap / AID',22);
+type(board,42,30,'Hati   /   Family dispatch',32,'Bold');type(board,42,86,'768 px and up    •    Two equal columns    /    20 px gutter',18);
+let app=panel(board,42,146,772,734,'FFF3EA','Desktop • request',28);app.strokes=color('13110F');app.strokeWeight=2;
+function copy(n,x,y){let a=n.clone();app.appendChild(a);a.x=x;a.y=y;return a}
+copy(source.children[0],6,6);let map=copy(source.children[1],18,108);map.resize(358,222);
+let request=copy(source.children[2],396,108);
+let route=panel(app,18,350,358,158,'FFF3EA','Route text alternative');route.strokes=color('13110F');route.strokeWeight=2;
+for(let [i,place] of ['Home','Nico’s school'].entries()){type(route,22,14+i*67,i?'DROP-OFF':'PICKUP',14);type(route,22,34+i*67,place,23,'Bold')}
+let rule=panel(app,18,528,358,80,'E2F56C','Assignment setting');rule.strokes=color('13110F');rule.strokeWeight=2;type(rule,16,12,'Dispatch rule',15);type(rule,16,34,'Ate first',21,'Bold');
+let edit=panel(rule,206,17,136,46,'71CEDC','Change rule',7);edit.strokes=color('13110F');edit.strokeWeight=2;type(edit,18,10,'Change rule',17);
+let nav=panel(app,173,643,426,62,'FFF3EA','Navigation states',30);nav.strokes=color('13110F');nav.strokeWeight=2;
+for(let [i,t] of ['Guide','Home','Rules','My shift'].entries()){let cell=panel(nav,9+i*103,8,99,46,i===1?'FFE000':'FFF3EA',t,5);let label=type(cell,0,10,t,17,i===1?'Bold':'SemiBold');label.x=(99-label.width)/2;if(i===1)label.textDecoration='UNDERLINE'}
+type(board,847,154,'Layout',23,'Bold');type(board,847,204,'Below 768 px\nStack the map above\nthe request. Keep the\nshort story in one column.',17,'Regular');
+type(board,847,370,'Keyboard focus',22,'Bold');let ring=panel(board,847,424,228,62,'FFF3EA','3 px focus outline',9);ring.strokes=color('30146D');ring.strokeWeight=3;
+let ctl=panel(ring,6,6,216,50,'FFE000','Focused action',6);ctl.strokes=color('13110F');ctl.strokeWeight=2;type(ctl,44,12,'Accept request',18);
+type(board,847,518,'44 px minimum target\n3 px focus outline\nUnderline the active tab',17,'Regular');
+type(board,847,661,'Reading order',22,'Bold');type(board,847,710,'Route and rule\nFamily message\nTime and task choices',17,'Regular');
+board.locked=false;
+
+}
 return {checked,createdNodeIds:[set.id,showcase.id,header.id,...frames.map(f=>f.id)]};
