@@ -28,7 +28,7 @@ The Figma walkthrough has 40 editable screens, 125 tap targets, six hover transi
 
 ## MMS 111 · Units 3 and 4
 
-Jarrett’s (2016) analysis of unpaid digital participation inspired the family chat and zero-pay dispatch. D’Ignazio and Klein’s (2020) principle of making labor visible informed the breakdown of preparation and waiting time. The estimates are fictional. No messages, tracking or payments occur. AI assisted with writing, design, illustration and code.
+Jarrett’s (2016) analysis of unpaid digital participation inspired the family chat and zero-pay dispatch. D’Ignazio and Klein’s (2020) principle of making labor visible informed the breakdown of preparation and waiting time. The estimates are fictional. No messages, tracking or payments occur. AI assisted with writing code.
 
 - Jarrett, K. (2016). *Feminism, labour and digital media: The digital housewife*. Routledge.
 - D’Ignazio, C., & Klein, L. F. (2020). *Data feminism*. The MIT Press. https://doi.org/10.7551/mitpress/11805.001.0001
